@@ -1,0 +1,28 @@
+version: "3.9"
+
+services:
+  webapp:
+    build: ./nginx
+    container_name: web-cont
+    ports:
+      - "8080:80"
+    depends_on:
+      - app
+
+  app:
+    build: ./app
+    container_name: php-app
+    depends_on:
+      - db
+
+  db:
+    image: mysql:8.0
+    container_name: mysql
+    env_file:
+      - .env
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+volumes:
+  mysql_data:
+
